@@ -62,4 +62,47 @@ For example, a distributable archive for Windows can be created on Linux with th
 mvn -P for-windows clean package
 mvn -P for-windows assembly:single
 ```
+## Troubleshooting
+If the build failed with messages like
+
+```
+[ERROR] Failed to execute goal on project dividend-reformulater: Could not resolve dependencies for project com.github.serock:dividend-reformulater:jar:2024.0.0-SNAPSHOT
+[ERROR] dependency: org.libreoffice:libreoffice:jar:24.8.4 (system)
+[ERROR]     Could not find artifact org.libreoffice:libreoffice:jar:24.8.4 at specified path
+```
+
+then Maven is not finding the `libreoffice.jar` file.
+The issue could be that LibreOffice is installed in a different location or that the LibreOffice UNO runtime environment was not installed as part of the LibreOffice installation and needs to be installed separately.
+
+The `pom.xml` file uses two properties for locating the `libreoffice.jar` file:
+
+* `libreoffice.jar.path` - the absolute path of the `libreoffice.jar` file; used during build-time.
+* `libreoffice.jar.url` - the absolute `file` URL of the `libreoffice.jar` file; used in the run-time class path.
+
+The `pom.xml` file sets the `libreoffice.jar.path` property, depending on the LibreOffice installation location, to one of the following values:
+
+| Build-Time Operating System | libreoffice.jar.path |
+| --- | :--- |
+| Linux | `/usr/lib/libreoffice/program/classes/libreoffice.jar` |
+| Linux | `/usr/lib64/libreoffice/program/classes/libreoffice.jar` |
+| MacOS | `/Applications/LibreOffice.app/Contents/Resources/java/libreoffice.jar` |
+| Windows | `C:/Program Files/LibreOffice/program/classes/libreoffice.jar` |
+
+The `pom.xml` file sets the `libreoffice.jar.url` property to one of the following values:
+
+| Run-Time Operating System | libreoffice.jar.url |
+| --- | :--- |
+| Linux | `file:///usr/lib/libreoffice/program/classes/libreoffice.jar` |
+| Linux | `file:///usr/lib64/libreoffice/program/classes/libreoffice.jar` |
+| MacOS | `file:///Applications/LibreOffice.app/Contents/Resources/java/libreoffice.jar` |
+| Windows | `file:///C:/Program%20Files/LibreOffice/program/classes/libreoffice.jar` |
+
+Note that the value of the `libreoffice.jar.url` property must not have any spaces.
+
+To fix the build error, locate the `libreoffice.jar` in the LibreOffice installation and override the properties by changing the Maven command to:
+
+```Shell
+mvn -Dlibreoffice.jar.path=<absolute-path-to-libreoffice.jar> -Dlibreoffice.jar.url=<absolute-url-to-libreoffice.jar> clean package
+```
+
 
