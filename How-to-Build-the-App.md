@@ -3,7 +3,7 @@ The following software should be installed before attempting to build the `divid
 
 * [Git](https://git-scm.com/downloads)
 * A build of OpenJDK 17 or higher, such as [Amazon Corretto 17](https://aws.amazon.com/corretto/)
-* [LibreOffice](https://www.libreoffice.org/download/download-libreoffice/) (24.8.x recommended)
+* [LibreOffice](https://www.libreoffice.org/download/download-libreoffice/) (24.8.x is recommended)
 * [Apache Maven](https://maven.apache.org/)
 
 If you do not want to install Git, you can [download a ZIP](https://github.com/serock/dividend-reformulater/archive/refs/heads/main.zip) of the source code instead.
@@ -71,7 +71,7 @@ If the build failed with messages like
 [ERROR]     Could not find artifact org.libreoffice:libreoffice:jar:24.8.4 at specified path
 ```
 
-then Maven is not finding the `libreoffice.jar` file.
+verify that the LibreOffice installation has a `libreoffice.jar` file.
 The issue could be that LibreOffice is installed in a different location or that the LibreOffice UNO runtime environment was not installed as part of the LibreOffice installation and needs to be installed separately.
 
 The `pom.xml` file uses two properties for locating the `libreoffice.jar` file:
