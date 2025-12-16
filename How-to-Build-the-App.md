@@ -2,8 +2,8 @@
 The following software should be installed before attempting to build the `dividend-reformulater` app:
 
 * [Git](https://git-scm.com/downloads)
-* A build of OpenJDK 17 or higher, such as [Eclipse Temurin 17](https://adoptium.net/temurin/releases/?version=17) or [Amazon Corretto 17](https://aws.amazon.com/corretto/)
-* [LibreOffice](https://www.libreoffice.org/download/download-libreoffice/) (24.8.x is recommended)
+* A build of OpenJDK 21 or higher, such as [Eclipse Temurin 21](https://adoptium.net/temurin/releases/?version=21) or [Amazon Corretto 21](https://aws.amazon.com/corretto/)
+* [LibreOffice](https://www.libreoffice.org/download/download-libreoffice/) (25.2.x is recommended)
 * [Apache Maven](https://maven.apache.org/)
 
 If you do not want to install Git, you can [download a ZIP](https://github.com/serock/dividend-reformulater/archive/refs/heads/main.zip) of the source code instead.
@@ -67,8 +67,8 @@ If the build failed with messages like
 
 ```
 [ERROR] Failed to execute goal on project dividend-reformulater: Could not resolve dependencies for project com.github.serock:dividend-reformulater:jar:2024.0.0-SNAPSHOT
-[ERROR] dependency: org.libreoffice:libreoffice:jar:24.8.4 (system)
-[ERROR]     Could not find artifact org.libreoffice:libreoffice:jar:24.8.4 at specified path
+[ERROR] dependency: org.libreoffice:libreoffice:jar:25.2.7 (system)
+[ERROR]     Could not find artifact org.libreoffice:libreoffice:jar:25.2.7 at specified path
 ```
 
 verify that the LibreOffice installation has a `libreoffice.jar` file.
